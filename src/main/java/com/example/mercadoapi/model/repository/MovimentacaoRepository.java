@@ -1,0 +1,14 @@
+package com.example.mercadoapi.model.repository;
+
+import com.example.mercadoapi.model.entity.EstoqueFilial;
+import com.example.mercadoapi.model.entity.Movimentacao;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Long> {
+
+    List<Movimentacao> findByEstoqueFilial(EstoqueFilial estoqueFilial);
+
+    List<Movimentacao> findByEstoqueFilialOrderByDataHoraDesc(EstoqueFilial estoqueFilial);
+}
